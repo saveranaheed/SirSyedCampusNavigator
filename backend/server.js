@@ -29,17 +29,18 @@ app.use(session({
     }
 }));
 
-// API routes FIRST
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/faculty", facultyRoutes);
 app.use("/api/support", supportRoutes);
-// Backend test
+
+// Backend Test
 app.get("/api/status", (req, res) => {
     res.json({ message: "Backend is running!" });
 });
 
-// Frontend LAST
-app.use(express.static(path.join(__dirname, "..")));
+// Frontend - Public Folder
+app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(PORT, () => {
     console.log(`Campus Navigator running at http://localhost:${PORT}`);
