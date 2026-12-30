@@ -3,7 +3,7 @@ require("dotenv").config();
 
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
@@ -12,16 +12,24 @@ const db = mysql.createConnection({
 
     ssl: {
         minVersion: "TLSv1.2"
-    }
+    },
+
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0,
+    connectTimeout: 20000
 });
 
-db.connect((err) => {
+// Test database connection
+db.getConnection((err, connection) => {
     if (err) {
-        console.error("Database connection failed:", err.message);
+        console.error("TiDB Cloud Connection Error:", err.message);
         return;
     }
 
     console.log("TiDB Cloud Database Connected Successfully!");
+
+    connection.release();
 });
 
 module.exports = db;
